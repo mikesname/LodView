@@ -1,115 +1,126 @@
-/* ***************** */
-/*  CUSTOM CSS HERE  */
-/* ***************** */
+/* ************************************************************ */
+/*  CUSTOM CSS: EHRI look & feel                                */
+/*  Palette, type and spacing follow the ehri-project.eu theme. */
+/*  Overrides commons.css and the inline colorPair styles       */
+/*  emitted by inc/header.jsp.                                  */
+/* ************************************************************ */
+
+:root {
+	/* EHRI theme tokens */
+	--ehri-purple: #472C56;          /* primary text / headings */
+	--ehri-wine: #6C003B;            /* links, accents */
+	--ehri-wine-hover: #980756;      /* link / button hover */
+	--ehri-beige: #DAD7BE;           /* accent bands, footer */
+	--ehri-beige-light: linear-gradient(0deg, rgba(213, 210, 184, 0.2), rgba(213, 210, 184, 0.2)), #FFFFFF;
+	--ehri-black: #46463D;           /* body copy on light backgrounds */
+	--ehri-grey-darker: #3B3B3B;
+	--ehri-grey-light: #EDEAEE;
+	--ehri-grey-lighter: #F1F1F1;
+	--ehri-grey-mid: rgba(0, 0, 0, 0.15);
+	--ehri-radius: 0.25rem;
+
+	--font-headings: 'Barlow', sans-serif;
+	--font-text: 'Barlow', sans-serif;
+
+	--page-max: 90rem;
+	--page-h: max(1.5rem, 4vw);
+	--page-v: max(1rem, min(2.5rem, 4vw));
+}
+
+/* ---------- Base ---------- */
 
 body {
 	background-color: #fff;
-	color: #000;
+	color: var(--ehri-black);
+	font-family: var(--font-text);
+	font-weight: 400;
+	font-size: 16px;
+	line-height: 1.6;
 }
 
-h1, h2, h3, h4, h5, h6 {
-	font-family: 'Barlow', sans-serif;
+strong {
 	font-weight: 700;
 }
 
+a {
+	color: var(--ehri-wine);
+}
+
+a:hover {
+	color: var(--ehri-wine-hover);
+}
+
+h1, h2, h3, h4, h5, h6 {
+	font-family: var(--font-headings);
+	font-weight: 700;
+	color: var(--ehri-purple);
+}
+
+/* Section headings ("Explore the data", "blank nodes", ...) */
+h3,
 body>article h3 {
-	font-size: 1.1em;
+	font-family: var(--font-headings);
+	font-size: 0.875rem;
 	font-weight: 500;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	color: var(--ehri-purple);
+	margin-bottom: 0.75rem;
 }
 
-div#logoBanner div#logo {
-	background-size: 155px 124px;
-	background-image: url(../img/ehri-logo.svg);
-	width: 155px;
-	height: 124px;
-	background-position: left center;
-	background-repeat: no-repeat;
-	cursor: pointer;
-}
-
-div#logoBanner {
-    height: 124px;
-	padding-right: 0;
-	margin-top: 15px;
-	margin-bottom: 24px;
-}
+/* ---------- Header: slim EHRI-style bar, title in the page body ---------- */
 
 body>article>header {
 	display: flex;
-	flex-wrap: wrap;
-	margin-bottom: 24px;
+	flex-direction: column;
+	align-items: stretch;
+	margin: 0;
 }
 
-body>article>header>hgroup {
-	background-color: inherit;
-	color: #771646;
-	min-height: unset;
-	padding: 40px 0 0 24px;
+div#logoBanner {
+	display: flex;
+	align-items: center;
+	gap: 1.25rem;
+	height: auto;
+	padding: 1rem var(--page-h);
+	margin: 0;
+	background-color: #fff;
+	border-bottom: 1px solid var(--ehri-grey-mid);
 }
 
-body>article>#abstract {
-	background-color: inherit;
-	color: #000;
-	padding: 0 24px;
-	margin-bottom: 24px;
-	font-size: 1.2em;
-	font-weight: 400;
+div#logoBanner div#logo {
+	flex: none;
+	background-image: url(../img/ehri-logo.svg);
+	background-size: 100% auto;
+	background-position: left center;
+	background-repeat: no-repeat;
+	width: 12rem;
+	height: 3rem;
+	cursor: pointer;
 }
 
-body>article>#abstract .value a {
-	color: #771646;
-}
-
-body>article>header>hgroup>h1 {
-	font-size: 2em;
-	padding-top: unset;
-	line-height: 1.5em;
+/* site title next to the logo, like ehri-project.eu's ".header.main .title" */
+div#logoBanner::after {
+	content: "Knowledge Graph";
+	font-family: var(--font-headings);
+	font-size: 1rem;
 	font-weight: 500;
+	line-height: 1.2;
+	white-space: nowrap;
+	color: var(--ehri-purple);
+	padding-left: 1.25rem;
+	border-left: 1px solid var(--ehri-grey-mid);
 }
 
-body>article>header>hgroup>h2 {
-	padding-bottom: 0;
-	margin-bottom: 24px;
-}
+@media (min-width: 60rem) {
+	div#logoBanner div#logo {
+		width: 15rem;
+		height: 3.8rem;
+	}
 
-body>article>header>hgroup>h2:empty {
-	display: none;
-}
-
-body>article>header>hgroup>h1>span {
-	padding-right: unset;
-}
-
-#seeOnLodLive {
-	top: 42px;
-	filter: sepia(200%) hue-rotate(97deg) brightness(50%) saturate(420%) invert(.9);
-	opacity: .8;
-}
-
-#errorPage header hgroup h1 {
-	padding: unset;
-}
-
-body>article>header>hgroup h2 a.iri {
-	font-family: 'Roboto', sans-serif;
-	color: #771646;
-	font-weight: 400;
-}
-
-body>article>header>hgroup h2 span.istance {
-	font-family: Roboto, sans-serif;
-	display: block !important;
-	float: unset !important;
-	text-align: unset !important;
-	color: #771646;
-}
-
-body>article>header>hgroup h2 .istance a span {
-	color: red;
-}
-
-aside {
-	display: none;
+	div#logoBanner::after {
+		font-size: 1.25rem;
+	}
 }
 
 @media ( -webkit-min-device-pixel-ratio : 2) , ( min-resolution : 192dpi) {
@@ -118,13 +129,344 @@ aside {
 	}
 }
 
-#endpoint, #endpoint a {
-	color: #b4b4b4;
+/* Page title: plain, in the content area. "body>article>header>hgroup"
+   beats the inline colorPair rule from inc/header.jsp. */
+body>article>header>hgroup {
+	position: relative;
+	background: none;
+	color: var(--ehri-purple);
+	min-height: unset;
+	padding: var(--page-v) var(--page-h) 0;
 }
 
-/* ********************************** */
-/*  CUSTOM FOOTER, HIDDEN BY DEFAULT  */
-/* ********************************** */
+body>article>header>hgroup>h1 {
+	font-family: var(--font-headings);
+	font-size: clamp(1.75rem, 1.2rem + 1.5vw, 2.5rem);
+	line-height: 1.15;
+	font-weight: 500;
+	color: var(--ehri-purple);
+	padding-top: 0;
+	margin-right: 3rem;
+}
+
+body>article>header>hgroup>h1>span {
+	padding-right: 0;
+}
+
+body>article>header>hgroup>h2 {
+	font-family: var(--font-text);
+	font-size: 1rem;
+	font-weight: 400;
+	padding: 0.75rem 0 0 0;
+	margin: 0;
+}
+
+body>article>header>hgroup>h2:empty {
+	display: none;
+}
+
+body>article>header>hgroup h2 a.iri {
+	font-family: var(--font-text);
+	color: var(--ehri-wine);
+	font-weight: 400;
+	word-break: break-all;
+	margin-bottom: 0.25rem;
+}
+
+body>article>header>hgroup h2 a.iri:hover {
+	color: var(--ehri-wine-hover);
+}
+
+body>article>header>hgroup h2 span.istance {
+	font-family: var(--font-text);
+	display: block !important;
+	float: unset !important;
+	text-align: unset !important;
+	margin-left: 0;
+	color: var(--ehri-purple);
+}
+
+body>article>header>hgroup h2 span.istance a {
+	color: var(--ehri-purple);
+	font-weight: 500;
+}
+
+/* "an entity of type:" label */
+body>article>header>hgroup h2 span.istance a span.istanceOf {
+	font-family: var(--font-text);
+	font-size: 0.75rem;
+	font-weight: 500;
+	letter-spacing: 0.08em;
+	color: var(--ehri-black);
+	opacity: 0.75;
+}
+
+/* the class name after "an entity of type:" */
+body>article>header>hgroup h2 .istance a span {
+	color: var(--ehri-wine);
+	font-weight: 700;
+}
+
+/* LodLive icon: sit inside the title band, tinted purple */
+#seeOnLodlive {
+	top: var(--page-v);
+	right: var(--page-h);
+	filter: grayscale(1) brightness(0.45) sepia(1) hue-rotate(240deg) saturate(2);
+	opacity: 0.6;
+}
+
+#seeOnLodlive:hover {
+	opacity: 1;
+}
+
+#errorPage header hgroup h1 {
+	padding: unset;
+}
+
+/* ---------- Abstract / intro ---------- */
+
+body>article>#abstract {
+	background: none;
+	color: var(--ehri-purple);
+	font-family: var(--font-headings);
+	font-size: 1.125rem;
+	line-height: 1.7;
+	font-weight: 400;
+	padding: var(--page-v) var(--page-h) 0;
+	margin: 0;
+}
+
+body>article>#abstract.empty {
+	padding: 0;
+}
+
+body>article>#abstract .value a,
+body>article>#abstract a {
+	color: var(--ehri-wine);
+	text-decoration: underline;
+	text-underline-offset: 0.15em;
+}
+
+body>article>#abstract .value a:hover {
+	color: var(--ehri-wine-hover);
+}
+
+body>article>#abstract label a {
+	color: var(--ehri-black);
+	font-size: 0.875rem;
+}
+
+/* ---------- Property tables ---------- */
+
+div#directs,
+div#bnodes,
+div#inverses {
+	padding: var(--page-v) var(--page-h);
+	font-size: 1rem;
+	line-height: 1.6;
+	color: var(--ehri-black);
+}
+
+div#directs {
+	background: #fff;
+}
+
+div#bnodes {
+	background: var(--ehri-grey-lighter);
+}
+
+div#inverses {
+	background: var(--ehri-grey-light);
+}
+
+/* property labels: "prefix:" muted, local name in purple */
+label a,
+div#directs label a,
+div#bnodes label a,
+div#inverses label a {
+	font-family: var(--font-text);
+	font-size: 0.9375rem;
+	font-weight: 400;
+	color: var(--ehri-black);
+	opacity: 0.9;
+}
+
+label a span,
+div#directs label a span,
+div#bnodes label a span,
+div#inverses label a span {
+	color: var(--ehri-purple);
+	font-weight: 700;
+}
+
+label a:hover span {
+	color: var(--ehri-wine);
+}
+
+/* values */
+div#directs .value a, div#directs .valuecnt a,
+div#bnodes .value a, div#bnodes .valuecnt a,
+div#inverses .value a, div#inverses .valuecnt a {
+	font-size: 1rem;
+	font-weight: 400;
+	color: var(--ehri-wine);
+}
+
+div#directs .value a span,
+div#bnodes .value a span,
+div#inverses .value a span {
+	font-weight: 500;
+	color: var(--ehri-wine);
+}
+
+div#directs .value a:hover, div#directs .valuecnt a:hover,
+div#bnodes .value a:hover, div#bnodes .valuecnt a:hover,
+div#inverses .value a:hover, div#inverses .valuecnt a:hover {
+	color: var(--ehri-wine-hover);
+}
+
+div#directs .value a span.derivedTitle,
+div#bnodes .value a span.derivedTitle,
+div#inverses .value a span.derivedTitle {
+	font-weight: 400;
+	color: var(--ehri-black);
+}
+
+/* row separators */
+div#directs .c2, div#directs .c4 {
+	border-bottom-color: var(--ehri-grey-light);
+}
+
+div#bnodes .c2, div#bnodes .c4 {
+	border-bottom-color: #dedbe0;
+}
+
+div#inverses .c2, div#inverses .c4 {
+	border-bottom-color: #d6d2d8;
+}
+
+/* datatypes and language switches */
+div#directs .dType, div#bnodes .dType {
+	font-size: 0.8125rem;
+	color: #8f8f8f;
+}
+
+div#directs span.clang, div#abstract span.clang, div#bnodes span.clang {
+	font-size: 0.75rem;
+	font-weight: 500;
+	letter-spacing: 0.08em;
+	color: var(--ehri-purple);
+	padding: 0.1rem 0.4rem;
+	border-radius: var(--ehri-radius);
+}
+
+div#directs span.clang.sel, div#abstract span.clang.sel, div#bnodes span.clang.sel {
+	text-decoration: none;
+	background-color: var(--ehri-purple);
+	color: #fff;
+}
+
+/* inverse relations "next/prev" and connected-resource panels */
+div#lodCloud {
+	background: var(--ehri-beige-light);
+}
+
+aside {
+	display: none;
+}
+
+/* ---------- Footer ---------- */
+
+footer {
+	background-color: var(--ehri-beige);
+	color: var(--ehri-black);
+	padding: var(--page-v) var(--page-h);
+	min-height: unset;
+	font-family: var(--font-headings);
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: 1.5rem;
+}
+
+#download,
+#endpoint {
+	float: none;
+	position: static;
+	margin: 0;
+}
+
+/* LodView logo is white-on-transparent: darken it for the beige band */
+footer #linkBack {
+	filter: brightness(0) saturate(100%) opacity(0.7);
+}
+
+#download a#linkGit {
+	margin-top: 1rem;
+	font-size: 0.75rem;
+	letter-spacing: 0.08em;
+	color: var(--ehri-black);
+}
+
+#endpoint,
+#endpoint a {
+	color: var(--ehri-black);
+	font-size: 0.875rem;
+}
+
+#endpoint a {
+	font-weight: 500;
+	text-decoration: underline;
+	text-underline-offset: 0.15em;
+}
+
+#endpoint a:hover {
+	color: var(--ehri-wine);
+}
+
+#license {
+	background: var(--ehri-beige);
+	color: var(--ehri-black);
+	font-family: var(--font-text);
+	border-top: 1px solid var(--ehri-grey-mid);
+}
+
+#license div {
+	padding: 0 var(--page-h);
+}
+
+#license div a {
+	color: var(--ehri-black);
+}
+
+/* ---------- Chrome: load bar, tooltips, side navigator ---------- */
+
+/* "body div#loadPanel" beats the inline colorPair rule */
+body div#loadPanel {
+	background-color: var(--ehri-purple);
+}
+
+div#loadPanel>p {
+	font-family: var(--font-text);
+	font-weight: 400;
+}
+
+.tooltip {
+	background-color: var(--ehri-purple);
+	font-family: var(--font-text);
+	font-weight: 400;
+	font-size: 0.8125rem;
+	line-height: 1.4;
+	border-radius: var(--ehri-radius);
+}
+
+#navigator div.hover:hover span {
+	background-color: var(--ehri-purple);
+	font-family: var(--font-text);
+}
+
+/* ---------- Custom footer, hidden by default ---------- */
 #customFooter {
 	display: none;
-} 
+}

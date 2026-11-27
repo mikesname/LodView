@@ -1,81 +1,124 @@
-#countriesList {
-    margin-top: 30px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 30px 40px;
-    justify-content: space-between;
-    list-style: none;
-}
+/* Home page. Colour/type tokens come from css/custom.css (:root). */
 
-#explorationPossibilities, #linksToOtherKGs {
-    margin-left: 30px;
-    margin-top: 5px;
+/* intro paragraph: larger, EHRI "intro" style */
+body>article>#abstract {
+    font-size: 1.25rem;
+    font-weight: 500;
 }
 
 #directs .value {
-    margin-bottom: 30px;
+    margin-bottom: 2.5rem;
 }
 
-a {
+#directs .value:last-child {
+    margin-bottom: 0;
+}
+
+#directs p {
+    margin-top: 0.5rem;
+    max-width: 60rem;
+}
+
+#explorationPossibilities, #linksToOtherKGs {
+    max-width: 60rem;
+}
+
+#directs a {
+    color: var(--ehri-wine);
     text-decoration: underline;
+    text-underline-offset: 0.15em;
 }
 
-p {
-    margin-top: 5px;
+#directs a:hover {
+    color: var(--ehri-wine-hover);
+}
+
+#explorationPossibilities, #linksToOtherKGs {
+    margin: 0.5rem 0 0.5rem 1.5rem;
+}
+
+#explorationPossibilities li, #linksToOtherKGs li {
+    list-style-type: "—  ";
+    margin-bottom: 0.25rem;
+}
+
+/* Countries: an even grid of buttons */
+#countriesList {
+    margin-top: 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+    gap: 0.75rem;
+    list-style: none;
+    padding: 0;
+}
+
+#countriesList li {
+    display: flex;
+}
+
+#directs #countriesList a.customButton {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* EHRI primary button */
+#directs a.customButton,
+.customButton {
+    display: inline-block;
+    border: 2px solid transparent;
+    padding: 0.625rem 1.25rem;
+    border-radius: var(--ehri-radius);
+    background-color: var(--ehri-wine);
+    color: #fff !important;
+    font-family: var(--font-headings);
+    font-weight: 500;
+    line-height: 1.4;
+    text-decoration: none !important;
+    cursor: pointer;
+    transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out;
+}
+
+#directs a.customButton:hover,
+.customButton:hover {
+    background-color: var(--ehri-wine-hover);
+    border-color: var(--ehri-wine-hover);
+    color: #fff !important;
+}
+
+/* SPARQL examples */
+#sparqlQueries {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 48rem), 1fr));
+    gap: 1.5rem;
+    padding-top: 0.75rem;
+}
+
+.queryExample {
+    min-width: 0;
+    background: var(--ehri-beige-light);
+    border: 1px solid var(--ehri-beige);
+    border-radius: 0.5rem;
+    padding: 1.25rem;
 }
 
 .queryTitleAndButton {
     display: flex;
-    gap: 10px;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding-bottom: 1rem;
 }
 
 .CodeMirror {
     height: auto;
-    border: 1px solid #eee;
+    border: 1px solid var(--ehri-grey-light);
+    border-radius: var(--ehri-radius);
+    font-size: 0.875rem;
 }
 
 .CodeMirror-scroll {
     height: auto;
-}
-
-.customButton {
-    border: 0;
-    padding: 10px 20px;
-    border-radius: 10px;
-    background-color: #771646;
-    text-decoration: none;
-    color: white !important;
-    cursor: pointer;
-}
-
-.customButton:hover {
-    background-color: #5c0036;
-}
-
-.customButton:hover {
-    color: white !important;
-    text-decoration: none !important;
-}
-
-#sparqlQueries {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    row-gap: 30px;
-    column-gap: 10px;
-}
-
-.queryExample {
-    min-width: 48%;
-}
-
-.queryTitleAndButton {
-    display: flex;
-    justify-content: space-between;
-    padding-bottom: 20px;
-    align-items: baseline;
-}
-
-#sparqlQueries {
-    padding-top: 10px;
 }
